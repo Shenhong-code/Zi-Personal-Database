@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="A personal index of Chinese character sources, variant graphs, and linguistic research notes." />
     <title>Character Research Index</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%231f4638'/%3E%3Ctext x='20' y='30' font-size='28' text-anchor='middle' fill='%23f7f6f1'%3E%E5%AD%97%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./database-navigation.css" />
+    <link rel="stylesheet" href="./database-entry.css" />
+    <link rel="stylesheet" href="./notebook.css" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -28,7 +32,7 @@
 
         <div class="sidebar-note">
           <span class="sidebar-note__dot" aria-hidden="true"></span>
-          <div><p>Research in progress</p><p>Updated 12 Sep 2026</p></div>
+          <div><p>Research in progress</p><p>Updated 27 Dec 2026</p></div>
         </div>
       </aside>
 
@@ -54,30 +58,43 @@
             <div>
               <p class="eyebrow">CHARACTER DATABASE</p>
               <h1>Forms, variants, and sources</h1>
-              <p class="page-intro">Each record reconstructs a variant graph, then places the etymological account beside dated images of historical forms.</p>
+              <p class="page-intro">Follow links between written forms. Full etymologies trace their history through texts and dated images.</p>
             </div>
             <dl class="summary-line" aria-label="Database summary">
-              <div><dt id="database-count">0</dt><dd>records</dd></div>
-              <div><dt id="database-graph-count">0</dt><dd>graph</dd></div>
-              <div><dt id="database-image-count">0</dt><dd>images</dd></div>
+              <div><dt id="database-count">0</dt><dd>headwords</dd></div>
+              <div><dt id="database-etymology-count">0</dt><dd>full etymologies</dd></div>
+              <div><dt id="database-variant-count">0</dt><dd>variant entries</dd></div>
             </dl>
           </header>
 
           <div class="database-search-row">
-            <label for="database-search">Search by character, Unicode value, or title</label>
+            <label for="database-search">Search the database</label>
             <div class="database-search-controls">
               <input id="database-search" type="search" autocomplete="off" placeholder="Try 之, U+4E4B, or an English term" />
+              <select id="database-kind" aria-label="Filter by entry type" autocomplete="off">
+                <option value="all">All headwords</option>
+                <option value="etymology">Full etymologies</option>
+                <option value="variant">Variant entries</option>
+              </select>
               <button id="database-random" class="database-random" type="button">Random character</button>
             </div>
           </div>
 
           <div class="database-layout">
             <aside class="character-browser" aria-label="Character records">
-              <div class="list-heading"><span>Character</span><span id="database-visible-count">0 records</span></div>
-              <p id="database-no-results" class="no-results database-search-message" hidden>No exact matches.</p>
+              <div class="list-heading">
+                <span id="database-visible-count" role="status">0 records</span>
+                <nav id="database-pager" aria-label="Results pages" hidden>
+                  <button type="button" id="database-previous" aria-label="Previous page" title="Previous page">‹</button>
+                  <input id="database-page" aria-label="Page number" inputmode="numeric" autocomplete="off" maxlength="3" />
+                  <span id="database-page-count"></span>
+                  <button type="button" id="database-next" aria-label="Next page" title="Next page">›</button>
+                </nav>
+              </div>
+              <p id="database-no-results" role="status" class="no-results database-search-message" hidden>No exact matches.</p>
               <div id="character-list" class="character-list"></div>
             </aside>
-            <article id="character-detail" class="character-detail" aria-live="polite"></article>
+            <article id="character-detail" class="character-detail" tabindex="-1"></article>
           </div>
         </section>
 
@@ -86,7 +103,7 @@
             <div>
               <p class="eyebrow">LINGUISTIC QUESTIONS</p>
               <h1>Research notebook</h1>
-              <p class="page-intro">I preserve reviewed questions as working arguments, evidence paths, and the next checks I intend to make.</p>
+              <p class="page-intro">I trace how characters change across manuscripts, dictionaries, and everyday speech.</p>
             </div>
             <dl class="summary-line" aria-label="Entry summary">
               <div><dt id="count-all">0</dt><dd>entries</dd></div>
@@ -101,22 +118,31 @@
               <button class="filter-button" type="button" data-filter="持续追踪">Ongoing</button>
               <button class="filter-button" type="button" data-filter="已整理">Reviewed</button>
             </div>
-            <label class="category-filter"><span>Category</span><select id="category-select"><option value="all">All categories</option></select></label>
+            <div class="notebook-filters">
+              <select id="edition-select" aria-label="Changes in the latest edition">
+                <option value="all">All entries</option>
+                <option value="new">New this round</option>
+                <option value="revised">Revised this round</option>
+              </select>
+              <select id="category-select" aria-label="Category"><option value="all">All categories</option></select>
+            </div>
           </div>
 
           <div class="tracker-layout">
             <section class="item-browser" aria-label="Question list">
-              <div class="list-heading"><span>Question</span><span id="visible-count">0 entries</span></div>
+              <div class="list-heading"><input id="notebook-search" type="search" aria-label="Search research notes" placeholder="Find a question, form, or source" autocomplete="off" /><span id="visible-count" role="status">0 entries</span></div>
               <div class="item-list" id="item-list"></div>
               <p class="no-results" id="no-results" hidden>No research entry matches these filters.</p>
             </section>
-            <article class="item-detail" id="item-detail" aria-live="polite"></article>
+            <article class="item-detail" id="item-detail" aria-live="polite" tabindex="-1"></article>
           </div>
         </section>
       </main>
     </div>
 
     <script src="./character-database.js"></script>
+    <script src="./variant-index.js"></script>
+    <script src="./character-index.js"></script>
     <script src="./items-data.js"></script>
     <script src="./items-generated.js"></script>
     <script src="./script.js"></script>

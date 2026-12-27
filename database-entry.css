@@ -1,0 +1,163 @@
+@font-face {
+  font-family: "Variant Forms";
+  src: url("./assets/variant-forms.woff") format("woff");
+  font-display: swap;
+  unicode-range: U+3400-4DBF, U+20000-3347F;
+}
+
+@font-face {
+  font-family: "Headword Serif";
+  src: url("./assets/headword-serif.woff") format("woff");
+  font-display: swap;
+  unicode-range: U+3400-4DBF, U+4E00-9FFF;
+}
+
+:root {
+  --han: "方正聚珍新仿简体", "FZJuZhenXinFangS-R-GB", "Variant Forms",
+    "Headword Serif", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+}
+
+.character-detail [lang|="zh"],
+.site-mark__seal, .mobile-brand span,
+.character-row__glyph,
+.character-record-glyph,
+.relation-node span,
+.reference-line [lang|="zh"] {
+  font-family: var(--han);
+}
+
+.character-detail .etymology-reading,
+.character-detail h2,
+.character-row strong {
+  font-family: Georgia, "Times New Roman", var(--han);
+}
+
+.character-record-header p,
+.database-search-row input {
+  font-family: system-ui, var(--han);
+}
+
+.character-link {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #699482;
+}
+
+.character-link:hover, .character-link:focus-visible {
+  background: var(--forest-soft);
+  text-decoration-color: currentColor;
+}
+
+.record-crosslinks, .kinship-graph + .reference-line {
+  margin-top: 0.85rem;
+}
+
+.reference-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.reference-line [lang|="zh"] {
+  font-size: 1.3rem;
+  line-height: 1.55;
+}
+
+.reference-line a {
+  min-width: 1.6rem;
+  text-align: center;
+}
+
+.kinship-graph svg a { cursor: pointer; }
+.kinship-graph svg a:hover, .kinship-graph svg a:focus-visible {
+  fill: var(--forest);
+  outline: 0.5px solid var(--forest);
+  outline-offset: 0.5px;
+}
+
+.relation-diagram {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: #fff;
+  list-style: none;
+}
+
+.relation-diagram li {
+  padding: 1.4rem clamp(0.65rem, 3vw, 2.5rem) 1rem;
+}
+
+.relation-diagram li + li { border-top: 1px solid var(--line); }
+
+.relation-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  max-width: 27rem;
+  margin: 0 auto;
+}
+
+.relation-node {
+  display: grid;
+  place-content: center;
+  gap: 0.55rem;
+  width: clamp(4.25rem, 10vw, 6.4rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--line-strong);
+  line-height: 1;
+  color: var(--forest);
+  text-align: center;
+  text-decoration: none;
+}
+
+.relation-node.current { color: var(--ink); background: var(--paper); }
+a.relation-node { border-color: #83a191; }
+a.relation-node:hover, a.relation-node:focus-visible { background: var(--forest-soft); }
+.relation-node span { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.relation-node small { font: 0.68rem ui-monospace, Consolas, monospace; }
+a.relation-node small { text-decoration: underline; text-underline-offset: 0.18rem; }
+
+.relation-connector {
+  display: grid;
+  grid-template-rows: 1fr 1px 1fr;
+  align-items: end;
+  gap: 0.45rem;
+  color: var(--forest);
+  text-align: center;
+  font: 0.77rem/1.25 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.relation-connector::after {
+  content: "";
+  height: 1px;
+  background: #83a191;
+}
+
+.catalogue-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.25rem auto 0;
+  max-width: 27rem;
+  color: #606960;
+  font: 0.75rem/1.55 ui-monospace, Consolas, var(--han);
+  overflow-wrap: anywhere;
+}
+
+.catalogue-pair + .catalogue-pair { margin-top: 0.35rem; }
+.catalogue-pair span:last-child { text-align: right; }
+.relation-scope { text-align: center; font-size: 0.87rem; }
+.character-detail .source-note { line-height: 1.8; }
+
+@media (max-width: 500px) {
+  .character-record-header { gap: 0.85rem; }
+  .record-kicker { font-size: 0.69rem; }
+  .relation-connector { font-size: 0.7rem; }
+  .catalogue-pair { font-size: 0.7rem; gap: 0.5rem; }
+}
